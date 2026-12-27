@@ -43,7 +43,7 @@ jobs:
       - name: 'Clean dist directory'
         run: 'rm -rf dist'
       - name: 'Run Playwright prod tests'
-        run: BASE_URL=https:nicorittstieg.de npx playwright test
+        run: BASE_URL=https://nicorittstieg.de npx playwright test
       - name: 'Upload Html Report'
         uses: actions/upload-artifact@v6
         if: always()

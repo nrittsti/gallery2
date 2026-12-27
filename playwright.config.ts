@@ -33,13 +33,16 @@ export default defineConfig({
     trace: 'on-first-retry',
     video: 'on-first-retry',
   },
-  /* Start the preview server before tests and kill it after. */
-  webServer: {
-    command: 'npm run preview',
-    url: 'http://localhost:4173',
-    timeout: 30000,
-    reuseExistingServer: !process.env.CI,
-  },
+  /* Start the preview server before tests and kill it after.
+     Skipped when a remote BASE_URL is set (e.g. production validation). */
+  webServer: process.env.BASE_URL
+    ? undefined
+    : {
+        command: 'npm run preview',
+        url: 'http://localhost:4173',
+        timeout: 30000,
+        reuseExistingServer: !process.env.CI,
+      },
 
   /* Configure projects for major browsers */
   projects: [
